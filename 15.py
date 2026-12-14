@@ -37,15 +37,16 @@
 #         print(i)
 #         break
 
-# 3227
+# 3827 ДЕЛ(A, 35) ∧ (ДЕЛ(730, x) → (¬ДЕЛ(A, x) → ¬ДЕЛ(110, x))) 
 
 def f(n):
     for x in range(1,10**5):
-        if not( (x%n==0) or ( (70<=x<=80) <= (not(x%18==0))) ):
+        if not( (n%35==0) and ( (730%x==0) <= ( (not(n%x==0)) <= (not(110%x==0))))):
             return False
     return True
-
-for i in range(1000, 1, -1):
+c=0
+for i in range(1,1001):
     if f(i):
-        print(i)
-        break
+        c+=1
+print(c)
+

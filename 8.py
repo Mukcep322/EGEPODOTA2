@@ -1,6 +1,13 @@
-a=[]
-for w in range(11111, 66666):
-    if str(w)[0] not in '123' and str(w).count('5') >=1 and w%2==0:
-        a.append(w - 11110)
-print(min(a))
-print(sorted(['А','К','Ц','Е','Н','Т']))
+from itertools import product
+
+alphabet = "PROLIV"  # Алфавит
+length = 6        # Длина слова
+count = 0
+
+for word_tuple in product(alphabet, repeat=length):
+    word = ''.join(word_tuple)
+    
+    if('P' in word):
+        count+=1
+
+print(count)
